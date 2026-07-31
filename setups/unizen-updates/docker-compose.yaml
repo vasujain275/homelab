@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unizen-updates-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Xavia schema is applied automatically on first boot
+      - ./schema:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  xavia-ota:
+    image: xaviaio/xavia-ota:latest
+    container_name: unizen-updates
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # host 3010 → container 3000 (map in Cloudflare Tunnel dashboard)
+      - "13279:3000"
+    env_file:
+      - .env
+    environment:
+      # Override DB host to the compose service name
+      POSTGRES_HOST: postgres
+    volumes:
+      - ./local-releases:/app/local-releases
+
+volumes:
+  pgdata:
