@@ -2,8 +2,6 @@
 
 ## Sync and Backup
 
-Make sure to setup Syncthing folder to back up all your images
-
 
 ## Updating the Server
 To update Immich Server, manually run the following command 

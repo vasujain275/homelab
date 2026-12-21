@@ -1,6 +1,6 @@
 # Raspberry Pi Setup Guide
 
-This guide outlines the steps for setting up a Raspberry Pi with Docker, SSH, Tailscale, Syncthing, and other essential tools for a homelab setup.
+This guide outlines the steps for setting up a Raspberry Pi with Docker, SSH, Tailscale, and other essential tools for a homelab setup.
 
 ---
 
@@ -16,7 +16,6 @@ This guide outlines the steps for setting up a Raspberry Pi with Docker, SSH, Ta
 8. [Setting Up GitHub SSH Keys](#setting-up-new-github-ssh-keys)
 9. [Tailscale Setup](#tailscale-setup)
 10. [Cloudflare Tunnels Setup](#cloudflare-tunnels)
-11. [Syncthing Setup](#syncthing-setup)
 
 ---
 
@@ -198,25 +197,3 @@ sudo chmod 755 /etc/networkd-dispatcher/routable.d/50-tailscale
 
 1. Navigate to **Cloudflare Dashboard** > **Zero Trust** > **Networks** > **Tunnels**.
 2. Configure the tunnel as per the instructions.
-
----
-
-## 11. Syncthing Setup
-
-### 1. Install Syncthing
-```bash
-sudo mkdir -p /etc/apt/keyrings
-sudo curl -L -o /etc/apt/keyrings/syncthing-archive-keyring.gpg https://syncthing.net/release-key.gpg
-echo "deb [signed-by=/etc/apt/keyrings/syncthing-archive-keyring.gpg] https://apt.syncthing.net/ syncthing stable" | sudo tee /etc/apt/sources.list.d/syncthing.list
-
-sudo apt-get update
-sudo apt-get install syncthing
-```
-
-### 2. Enable and Start the Service
-```bash
-sudo systemctl enable syncthing@pi.service
-sudo systemctl start syncthing@pi.service
-```
-
----
