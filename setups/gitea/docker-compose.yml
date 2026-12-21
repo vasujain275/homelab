@@ -19,5 +19,5 @@ services:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
-      - "9220:3000"
+      - "127.0.0.1:9220:3000"
       - "9222:22"

@@ -1,0 +1,40 @@
+name: milo-simkl
+
+services:
+  simkl-api:
+    image: ${MILO_IMAGE:-ghcr.io/vasujain275/milo}:${MILO_VERSION:?Set MILO_VERSION to an explicit candidate tag}
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    env_file:
+      - ./.env
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-17608}:8080"
+    depends_on:
+      simkl-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  simkl-postgres:
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-milo}
+      POSTGRES_USER: ${POSTGRES_USER:-milo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+    name: simkl_${COMPOSE_PROJECT_NAME:-milo-simkl}_postgres_data

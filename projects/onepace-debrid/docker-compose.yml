@@ -1,0 +1,21 @@
+name: onepace-debrid
+services:
+  onepace-api:
+    image: ${ONEPACE_IMAGE:-ghcr.io/vasujain275/onepace-debrid}:${ONEPACE_VERSION:-latest}
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    env_file: [./.env]
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-17609}:8080"
+    volumes:
+      - ./data:/app/data:ro
+      - ./meta:/app/meta:ro
+      - ./catalog:/app/catalog:ro
+      - ./static:/app/static:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

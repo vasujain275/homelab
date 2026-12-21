@@ -1,0 +1,36 @@
+# Cloudflare Tunnel (locally-managed) — source of truth for tunnel ingress rules.
+#
+# This file is symlinked into place at /etc/cloudflared/config.yml.
+# Credentials are intentionally kept outside git (~/.cloudflared/<tunnel-id>.json).
+#
+# To add an HTTP service:
+#   1. Bind its container to 127.0.0.1:<port> only (no 0.0.0.0 exposure).
+#   2. Add an explicit hostname rule below (above the catch-all 404 rule).
+#   3. Create/overwrite its DNS route:
+#        cloudflared tunnel route dns --overwrite-dns pi-homelab-local <hostname>
+#   4. Validate and reload:
+#        cloudflared --config /etc/cloudflared/config.yml tunnel ingress validate
+#        sudo systemctl restart cloudflared
+# See docs/ADDING_A_SERVICE.md for the full runbook.
+
+tunnel: 8a4d71d6-648b-4be1-9049-d802c2d03ff6
+credentials-file: /home/pi/.cloudflared/8a4d71d6-648b-4be1-9049-d802c2d03ff6.json
+
+ingress:
+  - hostname: git.vasujain.me
+    service: http://127.0.0.1:9220
+
+  - hostname: linkding.vasujain.me
+    service: http://127.0.0.1:9090
+
+  - hostname: aiomanager.vasujain.me
+    service: http://127.0.0.1:9610
+
+  - hostname: milo-api.vasujain.me
+    service: http://127.0.0.1:17608
+
+  - hostname: onepace.vasujain.me
+    service: http://127.0.0.1:17609
+
+  # Catch-all: must be last. Anything not explicitly listed above gets 404.
+  - service: http_status:404

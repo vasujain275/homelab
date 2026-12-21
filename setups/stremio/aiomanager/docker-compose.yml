@@ -4,7 +4,7 @@ services:
     container_name: aiomanager
     restart: unless-stopped
     ports:
-      - "9610:1610"
+      - "127.0.0.1:9610:1610"
     env_file:
       - .env
     volumes:

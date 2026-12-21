@@ -195,5 +195,12 @@ sudo chmod 755 /etc/networkd-dispatcher/routable.d/50-tailscale
 
 ## 10. Cloudflare Tunnels Setup
 
-1. Navigate to **Cloudflare Dashboard** > **Zero Trust** > **Networks** > **Tunnels**.
-2. Configure the tunnel as per the instructions.
+Cloudflare Tunnel runs as a locally-managed tunnel (`pi-homelab-local`) with its config versioned in this repo at `cloudflared/config.yml` and symlinked to `/etc/cloudflared/config.yml`.
+
+- Architecture, live routes and cleanup notes: [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md)
+- Runbook for adding/removing a service: [docs/ADDING_A_SERVICE.md](docs/ADDING_A_SERVICE.md)
+
+```bash
+cloudflared --config /etc/cloudflared/config.yml tunnel ingress validate
+sudo systemctl restart cloudflared
+```
