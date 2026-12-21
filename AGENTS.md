@@ -54,6 +54,6 @@ sudo ss -tlnp | grep -E ':(9220|9090|9610|17608|17609)\b'
 
 ## Safety notes
 
-- SSH to the Pi (`pi@192.168.1.50`) is available on LAN/Tailscale for now. Tailscale SSH is enabled (`ssh pi@100.105.193.56` from a tailnet device). Do not purge/disable host OpenSSH until the user confirms Tailscale SSH login works from their client.
+- SSH to the Pi (`pi@192.168.1.50`) is available on the LAN, and Tailscale SSH is also enabled (`ssh pi@100.105.193.56` from a tailnet device). Host OpenSSH is intentionally left enabled; do not disable or purge it unless the user explicitly asks.
 - Only Docker services explicitly listed in `docs/INFRASTRUCTURE.md` are routed. Applications live under `projects/` and `setups/`.
 - Deleting a DNS record is not supported by `cloudflared` CLI; use the Cloudflare dashboard/API or list the record for the user to remove.

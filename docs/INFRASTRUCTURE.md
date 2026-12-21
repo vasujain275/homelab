@@ -49,16 +49,15 @@ All five hostnames have explicit Cloudflare DNS records pointing at tunnel `8a4d
 | Watchtower | no published ports | Auto-updates labelled containers (`onepace`, `milo`) |
 | tailscaled | Tailscale IP `100.105.193.56` | `RunSSH=true` enabled; test `ssh pi@100.105.193.56` from tailnet client |
 | zerotier-one | `:9993` | No networks joined currently |
-| Host sshd (`ssh.service`) | `0.0.0.0:22` | Still enabled for admin access. `ssh.vasujain.me` tunnel route removed from new config. **Do not purge OpenSSH until Tailscale SSH login is verified from a tailnet client (or physical console access is available).** |
+| Host sshd (`ssh.service`) | `0.0.0.0:22` | Intentionally left enabled for admin access (user decision 2026-12-21). `ssh.vasujain.me` tunnel route removed from new config. |
 
 ## Removed / stale
 
 - **Syncthing** — fully purged on 2026-12-21 (`syncthing@pi.service` disabled, package purged, apt repo/keyring removed, state + empty `~/Sync` removed, repo `setups/syncthing` removed, README/Immich references removed). The Obsidian vault `~/notes` was preserved; only Syncthing metadata inside it was removed. Tunnel route `syncthing.vasujain.me` is **not** in the new config.
-- **`ssh.vasujain.me`** — removed from new tunnel ingress. Host OpenSSH still running pending Tailscale SSH fallback verification.
+- **`ssh.vasujain.me`** — removed from new tunnel ingress. Host OpenSSH is intentionally kept enabled on the LAN.
 - **Old token-managed tunnels** (deleted from Cloudflare on 2026-12-21): `pi-homelab` (`a4f75493-f6ba-4da1-9867-2617ed46f28f`) and unused `homelab-1` (`15d20098-cf10-4b51-a51a-07606eeba181`). `cloudflared tunnel list` now shows only `pi-homelab-local`. The old token was removed from `/etc/systemd/system/cloudflared.service`.
-- **Stale Cloudflare dashboard routes/DNS records** from the previous remotely-managed tunnel — remove in Cloudflare Dashboard (Networking → Tunnels / DNS → Records):
-  `notes.vasujain.me`, `task-genie.vasujain.me`, `aiostreams.vasujain.me`, `uptime.vasujain.me`, `wud.vasujain.me`, `plant-health-api.vasujain.me`, `infinte.vasujain.me`, `sparkyfitness.vasujain.me`, `papra.vasujain.me`, `syncthing.vasujain.me`, `ssh.vasujain.me`; plus cross-host `studentsync-api.vasujain.me` and `shelfwise.vasujain.me` (pointed at `192.168.1.75`, currently down).
-  `cloudflared` CLI cannot delete DNS records; delete manually or provide a scoped API token.
+- **Stale Cloudflare dashboard routes/DNS records** — removed from Cloudflare DNS on 2026-12-21 and verified `NXDOMAIN`:
+  `notes.vasujain.me`, `task-genie.vasujain.me`, `aiostreams.vasujain.me`, `uptime.vasujain.me`, `wud.vasujain.me`, `plant-health-api.vasujain.me`, `infinte.vasujain.me`, `sparkyfitness.vasujain.me`, `papra.vasujain.me`, `syncthing.vasujain.me`, `ssh.vasujain.me`, `studentsync-api.vasujain.me`, `shelfwise.vasujain.me`.
 - Old repo setups under `setups/` and old projects under `projects/` may remain in git for historical reasons; only entries in the live tunnel routes table above are exposed.
 
 ## Adding / removing services
@@ -82,9 +81,8 @@ See **`docs/ADDING_A_SERVICE.md`** for the full runbook. Short version for a new
 - **Reload config**: restart `cloudflared.service` (no hot-reload for local config).
 - **Tunnel/DNS view**: `cloudflared tunnel list`, `cloudflared tunnel info pi-homelab-local`.
 - **Journal**: volatile (`/run/log/journal`) and logs vanish on reboot.
-- **Tailscale SSH test (before removing OpenSSH)**:
-  From a device logged into tailnet `tail139e1.ts.net`:
+- **Tailscale SSH (optional alternative)**: enabled (`RunSSH=true`). From a device on tailnet `tail139e1.ts.net`:
   ```bash
   ssh pi@100.105.193.56
   ```
-  If the tailnet ACL blocks it, add an `ssh` rule allowing your user in Tailscale admin console. Once confirmed, host OpenSSH can be disabled/purged (`sudo systemctl disable --now ssh.service`, `sudo apt-get purge -y openssh-server`), then remove `sshd` references from README and delete `~/.ssh/authorized_keys`. Keep `/home/pi/.ssh/id_ed25519` client key if outbound Git-over-SSH is needed.
+  Host OpenSSH on `:22` is intentionally kept enabled; do not purge it unless the user asks.
