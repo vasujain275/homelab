@@ -22,7 +22,7 @@ This repo (`/home/pi/homelab`) is the source of truth for the Raspberry Pi homel
 - Config symlink: `/etc/cloudflared/config.yml -> /home/pi/homelab/cloudflared/config.yml`
 - Credentials: `/home/pi/.cloudflared/8a4d71d6-648b-4be1-9049-d802c2d03ff6.json` (root systemd can read; mode 400, owner `pi`; never commit)
 - Service: `cloudflared.service` runs `/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run` (no token in unit)
-- Old token-managed tunnels `pi-homelab` / `homelab-1` are legacy; do not add new routes there.
+- Old token-managed tunnels `pi-homelab` / `homelab-1` have been deleted from Cloudflare; only `pi-homelab-local` exists.
 
 ## Cheat sheet
 
