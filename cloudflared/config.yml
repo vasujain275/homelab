@@ -20,6 +20,9 @@ ingress:
   - hostname: git.191227.xyz
     service: http://127.0.0.1:9220
 
+  - hostname: git.vasujain.me
+    service: http://127.0.0.1:9220
+
   - hostname: linkding.191227.xyz
     service: http://127.0.0.1:9090
 

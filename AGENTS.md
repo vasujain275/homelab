@@ -22,7 +22,7 @@ This repo (`/home/pi/homelab`) is the source of truth for the Raspberry Pi homel
 - Config symlink: `/etc/cloudflared/config.yml -> /home/pi/homelab/cloudflared/config.yml`
 - Credentials: `/home/pi/.cloudflared/8a4d71d6-648b-4be1-9049-d802c2d03ff6.json` (root systemd can read; mode 400, owner `pi`; never commit)
 - Service: `cloudflared.service` runs `/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run` (no token in unit)
-- Public domain: `191227.xyz` only (`git`, `linkding`, `aiomanager`, `milo-api`, `onepace`). Old `vasujain.me` tunnel routes/DNS records are removed.
+- Public domain: `191227.xyz` (`git`, `linkding`, `aiomanager`, `milo-api`, `onepace`), plus the intentional Gitea alias `git.vasujain.me`. All other `vasujain.me` tunnel routes/DNS records are removed.
 - Old token-managed tunnels `pi-homelab` / `homelab-1` have been deleted from Cloudflare; only `pi-homelab-local` exists.
 
 ## Cheat sheet
