@@ -26,7 +26,7 @@ Each hostname must be explicitly routed in `cloudflared/config.yml` and have its
          - ./data:/data
    ```
    - Never add `0.0.0.0:` bindings for web apps.
-   - For external apps that need their public URL (OAuth callbacks, etc.), set it in `.env` (e.g. `PUBLIC_URL=https://myapp.vasujain.me`).
+   - For external apps that need their public URL (OAuth callbacks, etc.), set it in `.env` (e.g. `PUBLIC_URL=https://myapp.191227.xyz`).
    - Keep secrets in `.env` (ignored by git); add safe defaults to `.env.example`.
 
 3. **Start locally and verify before touching the tunnel:**
@@ -39,24 +39,24 @@ Each hostname must be explicitly routed in `cloudflared/config.yml` and have its
 
 4. **Add an explicit ingress rule** in `/home/pi/homelab/cloudflared/config.yml`, **above** the final `- service: http_status:404` catch-all:
    ```yaml
-     - hostname: myapp.vasujain.me
+     - hostname: myapp.191227.xyz
        service: http://127.0.0.1:17610
    ```
    Notes:
    - HTTPS origin with a self-signed cert: add `originRequest: { noTLSVerify: true }` under the rule.
    - WebSockets/SSE work over `http://` automatically; no extra option.
    - Non-HTTP protocols: use `ssh://localhost:22`, `tcp://localhost:5432`, `unix:/path.sock`; SSH rules are currently not exposed.
-   - Do **not** add `*.vasujain.me` wildcards.
+   - Do **not** add `*.191227.xyz` wildcards.
 
 5. **Create the explicit DNS route** (Cloudflare CNAME → tunnel; proxied):
    ```bash
-   cloudflared tunnel route dns --overwrite-dns pi-homelab-local myapp.vasujain.me
+   cloudflared tunnel route dns --overwrite-dns pi-homelab-local myapp.191227.xyz
    ```
 
 6. **Validate and restart cloudflared** (required for config changes):
    ```bash
    cloudflared --config /etc/cloudflared/config.yml tunnel ingress validate
-   cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://myapp.vasujain.me
+   cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://myapp.191227.xyz
    sudo systemctl restart cloudflared
    systemctl is-active cloudflared
    curl -sS -m 5 http://127.0.0.1:20241/ready   # -> {"status":200,"readyConnections":4,...}
@@ -64,7 +64,7 @@ Each hostname must be explicitly routed in `cloudflared/config.yml` and have its
 
 7. **Smoke test through Cloudflare:**
    ```bash
-   curl -sS -m 15 -o /dev/null -w '%{http_code}\n' https://myapp.vasujain.me/
+   curl -sS -m 15 -o /dev/null -w '%{http_code}\n' https://myapp.191227.xyz/
    ```
    Expect your app's status (200/302). First request may take a second for DNS propagation.
 

@@ -9,7 +9,7 @@ This repo (`/home/pi/homelab`) is the source of truth for the Raspberry Pi homel
 
 ## Golden rules (do not break these)
 
-1. **Never use wildcard DNS or wildcard tunnel ingress.** Every hostname must be an explicit DNS record and an explicit `hostname:` entry in `cloudflared/config.yml`. The user reserves subdomains under `vasujain.me` for other, non-tunnel uses.
+1. **Never use wildcard DNS or wildcard tunnel ingress.** Every hostname must be an explicit DNS record and an explicit `hostname:` entry in `cloudflared/config.yml`. The user reserves subdomains under `191227.xyz` for other, non-tunnel uses.
 2. **Never expose application ports on `0.0.0.0`.** Bind web services to loopback only: `"127.0.0.1:<port>:<container-port>"`. Only `cloudflared` on the host should reach origins. (Exception: Gitea's separate SSH port `9222` is intentionally LAN-exposed for now.)
 3. **Cloudflare Tunnel config source of truth is `cloudflared/config.yml`** in this repo. `/etc/cloudflared/config.yml` is a symlink to it — never edit the `/etc` path directly, edit the repo file.
 4. **Never commit secrets**: `.env`, `*.json` tunnel credentials in `/home/pi/.cloudflared/`, API tokens, certs. The tunnel credential JSON lives outside the repo at `/home/pi/.cloudflared/<uuid>.json`.
@@ -22,6 +22,7 @@ This repo (`/home/pi/homelab`) is the source of truth for the Raspberry Pi homel
 - Config symlink: `/etc/cloudflared/config.yml -> /home/pi/homelab/cloudflared/config.yml`
 - Credentials: `/home/pi/.cloudflared/8a4d71d6-648b-4be1-9049-d802c2d03ff6.json` (root systemd can read; mode 400, owner `pi`; never commit)
 - Service: `cloudflared.service` runs `/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run` (no token in unit)
+- Public domain: `191227.xyz` only (`git`, `linkding`, `aiomanager`, `milo-api`, `onepace`). Old `vasujain.me` tunnel routes/DNS records are removed.
 - Old token-managed tunnels `pi-homelab` / `homelab-1` have been deleted from Cloudflare; only `pi-homelab-local` exists.
 
 ## Cheat sheet
@@ -32,10 +33,10 @@ $EDITOR /home/pi/homelab/cloudflared/config.yml
 
 # Validate before restart ([OK] expected)
 cloudflared --config /etc/cloudflared/config.yml tunnel ingress validate
-cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://example.vasujain.me
+cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://example.191227.xyz
 
 # Route DNS (explicit per hostname; overwrite existing record)
-cloudflared tunnel route dns --overwrite-dns pi-homelab-local example.vasujain.me
+cloudflared tunnel route dns --overwrite-dns pi-homelab-local example.191227.xyz
 
 # Reload cloudflared (restart is required for local config changes)
 sudo systemctl restart cloudflared

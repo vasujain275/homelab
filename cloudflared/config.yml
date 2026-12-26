@@ -17,19 +17,19 @@ tunnel: 8a4d71d6-648b-4be1-9049-d802c2d03ff6
 credentials-file: /home/pi/.cloudflared/8a4d71d6-648b-4be1-9049-d802c2d03ff6.json
 
 ingress:
-  - hostname: git.vasujain.me
+  - hostname: git.191227.xyz
     service: http://127.0.0.1:9220
 
-  - hostname: linkding.vasujain.me
+  - hostname: linkding.191227.xyz
     service: http://127.0.0.1:9090
 
-  - hostname: aiomanager.vasujain.me
+  - hostname: aiomanager.191227.xyz
     service: http://127.0.0.1:9610
 
-  - hostname: milo-api.vasujain.me
+  - hostname: milo-api.191227.xyz
     service: http://127.0.0.1:17608
 
-  - hostname: onepace.vasujain.me
+  - hostname: onepace.191227.xyz
     service: http://127.0.0.1:17609
 
   # Catch-all: must be last. Anything not explicitly listed above gets 404.
